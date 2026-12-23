@@ -15,4 +15,6 @@ runs:
   using: composite
   steps:
     - shell: bash
-      run: echo "${{ inputs.summary }}" >> $GITHUB_STEP_SUMMARY
+      env:
+        SUMMARY: ${{ inputs.summary }}
+      run: printf '%s\n' "$SUMMARY" >> "$GITHUB_STEP_SUMMARY"
