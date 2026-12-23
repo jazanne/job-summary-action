@@ -29,3 +29,12 @@ jobs:
               - item 2
 
             Here is a link to my run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+
+      - name: Test shell characters are not evaluated
+        uses: ./
+        with:
+          summary: |
+            Branch `touch backticks-ran` and $(touch substitution-ran) and "quotes"
+
+      - name: Check nothing ran
+        run: test ! -e backticks-ran && test ! -e substitution-ran
